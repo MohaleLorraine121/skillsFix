@@ -1,4 +1,22 @@
 // WebMax WSD Platform v2 - BRD 1.0 - Node only, no npm install needed
+// --- TEMP FIX: Reset demo users on Render ---
+if (pathName === '/api/fix-login') {
+  DB.users = [];
+  const mk2 = (username, role, orgId, name) => ({ id: username, username, role, orgId, name, email: username + '@webmax.co.za', pass: hash('Pass123!') });
+  DB.users.push(
+    mk2('platform_admin', 'platform_admin', null, 'Platform Admin'),
+    mk2('org_admin', 'org_admin', 'org1', 'Org Admin - Pretoria'),
+    mk2('coordinator1', 'coordinator', 'org1', 'Coordinator Naledi'),
+    mk2('facilitator1', 'facilitator', 'org1', 'Facilitator Kabelo'),
+    mk2('assessor1', 'assessor', 'org1', 'Assessor Johan'),
+    mk2('manager1', 'manager', 'org1', 'Manager Precious'),
+    mk2('learner1', 'learner', 'org1', 'Learner Thandi')
+  );
+  save();
+  return send(res, 200, { ok: true, msg: 'Demo users reset to Pass123!' });
+}
+
+
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
